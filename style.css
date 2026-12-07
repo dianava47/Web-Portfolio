@@ -1,0 +1,456 @@
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+:root {
+  --topbar-h: 65px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--topbar-h);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #252525;
+  background: #b2d1ff;
+  line-height: 1.6;
+}
+
+/* =================================
+   TOPBAR
+================================= */
+
+.topbar {
+  width: 100%;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #8cbeff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* HOME LINK */
+
+.logo {
+  position: absolute;
+  left: 7%;
+  text-decoration: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.logo:hover {
+  color: #8cbeff;
+}
+
+/* NAVIGATION */
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #0c3261;
+}
+
+/* MENU BUTTON */
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+  padding: 8px 12px;
+  line-height: 1;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+.hero {
+  min-height: calc(100dvh - var(--topbar-h));
+  display: flex;
+  align-items: center; /* centro vertical */
+  justify-content: center; /* centro horizontal */
+  padding: 0 5%;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-title {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(48px, 14vw, 200px);
+  font-weight: 900;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-subtitle {
+  font-family: "Mr Dafoe", cursive;
+  font-weight: 400;
+  font-size: clamp(44px, 13.5vw, 190px);
+  line-height: 1;
+  color: white;
+  position: relative;
+  z-index: 2;
+  margin-top: -0.45em; /* superpone el subtítulo sobre el título */
+  white-space: nowrap;
+  text-shadow:
+    0 0 0 white,
+    0 0 5px #60a5fa,
+    0 0 10px #3b82f6,
+    0 0 20px #2563eb;
+}
+
+/* =================================
+   GENERAL SECTIONS
+================================= */
+
+.section {
+  padding: 100px 10%;
+}
+
+.section-heading {
+  position: relative;
+  display: inline-block; /* Ajusta el ancho del subrayado al ancho del texto */
+  margin-bottom: 45px;
+  color: #0c3261;
+}
+.section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0px; /* Equivale a tu text-underline-offset */
+  width: 100%;
+  height: 5px; /* Grosor de la línea */
+  background: linear-gradient(
+    90deg,
+    rgba(12, 50, 97, 1) 0%,
+    rgba(139, 190, 255, 1) 100%
+  );
+}
+
+.section-heading h2 {
+  font-size: 42px;
+  margin-top: 8px;
+}
+
+/* =================================
+   ABOUT SECTION
+================================= */
+.about {
+  min-height: calc(100dvh - var(--topbar-h));
+
+  background-image: url(./images/About-Me-Section.png);
+  background-size: cover; /* Shows the entire image without cropping */
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-image img {
+  height: 400px;
+}
+
+.about-text p {
+  margin-bottom: 15px;
+  color: #0c3261;
+}
+
+/* =================================
+   WORK SECTION
+================================= */
+
+.work {
+  padding: 80px 7%;
+}
+
+/* Gallery Grid */
+.work-grid {
+  margin-bottom: 80px;
+  display: grid;
+  gap: 40px;
+  width: 100%;
+  align-items: start;
+}
+
+/* Column Variations */
+.work-grid.columns-1 {
+  grid-template-columns: 1fr;
+}
+
+.work-grid.columns-2 {
+  grid-template-columns: repeat(2, 1fr);
+  padding: 0 clamp(0px, 6vw, 80px);
+}
+
+.work-grid.columns-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Gallery Images */
+.work-item {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 5px solid white;
+}
+
+.work-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* =================================
+   PAIRED GALLERY
+================================= */
+
+.paired-gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 40px);
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.paired-item {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.paired-item img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 32vw;
+  object-fit: contain;
+
+  border: clamp(2px, 0.4vw, 5px) solid white;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+/* =================================
+   CONTACT SECTION
+================================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  align-items: stretch;
+  margin-bottom: 40px;
+}
+
+.contact-item {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centra el contenido verticalmente dentro de la columna */
+}
+
+/* Divisores entre columnas */
+.contact-item:not(:last-child) {
+  border-right: 3px solid #586f94;
+}
+
+/* Lista de contacto: icono + texto en la misma línea */
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start; /* alinea las líneas a la izquierda */
+  width: fit-content;
+  margin: 0 auto; /* centra el bloque dentro de la columna */
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-list a {
+  color: #0c3261;
+  font-weight: bold;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.3s;
+}
+
+.contact-list a:hover {
+  color: white;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0; /* evita que el icono se aplaste */
+  color: #0c3261;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+  padding: 25px;
+  text-align: center;
+  background: #8cbeff;
+  color: white;
+  font-size: 13px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+/* TABLETAS Y MÓVIL */
+@media (max-width: 768px) {
+  :root {
+    --topbar-h: 60px;
+  }
+
+  .topbar {
+    justify-content: space-between;
+    padding: 10px 6%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #8cbeff;
+    padding: 20px 6%;
+    gap: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .section {
+    padding: 70px 7%;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .work-grid {
+    gap: 25px;
+    margin-bottom: 50px;
+  }
+
+  .work-grid.columns-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .work-grid.columns-2 {
+    padding: 0;
+  }
+
+  .paired-gallery {
+    gap: 20px;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .contact-item {
+    padding: 0;
+  }
+
+  /* En móvil el divisor pasa a ser horizontal */
+  .contact-item:not(:last-child) {
+    border-right: none;
+    border-bottom: 2px solid #586f94;
+    padding-bottom: 30px;
+  }
+}
+
+/* MÓVIL PEQUEÑO */
+@media (max-width: 480px) {
+  .section-heading h2 {
+    font-size: 34px;
+  }
+
+  .work-grid {
+    margin-bottom: 25px;
+  }
+
+  .work-grid.columns-2,
+  .work-grid.columns-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .paired-gallery {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .paired-item {
+    width: 100%;
+  }
+
+  .paired-item img {
+    width: 100%;
+    max-height: none;
+  }
+}
